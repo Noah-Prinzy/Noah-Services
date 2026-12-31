@@ -35,7 +35,7 @@ Buttons and fields 14px, pictures 14 to 20px, cards and folders 28px. Lines are 
 
 ## Movement
 
-- The cube turns slowly, can be dragged and can be paused. It rests off the screen and with reduced motion.
+- The cube turns slowly, and stops for good once a visitor touches or drags it. It rests off the screen and with reduced motion.
 - Project folders stack while scrolling; every name and its link stay visible.
 - A folder's sample slides up when its tab is chosen.
 

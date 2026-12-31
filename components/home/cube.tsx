@@ -13,7 +13,8 @@ import zuula from "@/public/work/zuula-phone.webp"
 const REST = -35.26 // the tilt at which a cube's outline is the logo's hexagon
 const SPEED = 0.12
 
-/** The logo's hexagon as a cube of real projects. Turns slowly; drag to turn it. */
+/** The logo's hexagon as a cube of real projects. Turns slowly until a
+ *  visitor takes hold of it, then stays where they leave it. */
 export function Cube() {
   const box = useRef<HTMLDivElement>(null)
   const cube = useRef<HTMLDivElement>(null)
@@ -23,12 +24,11 @@ export function Cube() {
     v: 0,
     drag: null as null | [number, number],
   })
-  const [playing, setPlaying] = useState(true)
   const [touched, setTouched] = useState(false)
 
   useEffect(() => {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
-    const rest = playing && !calm ? SPEED : 0
+    const rest = touched || calm ? 0 : SPEED
     const c = s.current
     let id = 0
     const loop = () => {
@@ -51,7 +51,7 @@ export function Cube() {
       io.disconnect()
       cancelAnimationFrame(id)
     }
-  }, [playing])
+  }, [touched])
 
   const drop = () => {
     s.current.drag = null
@@ -66,6 +66,7 @@ export function Cube() {
         aria-label="A cube showing screens from Noah's projects"
         onPointerDown={(e) => {
           s.current.drag = [e.clientX, e.clientY]
+          setTouched(true)
           e.currentTarget.setPointerCapture(e.pointerId)
         }}
         onPointerMove={(e) => {
@@ -75,7 +76,6 @@ export function Cube() {
           c.y += c.v
           c.x = Math.max(-80, Math.min(60, c.x - (e.clientY - c.drag[1]) * 0.4))
           c.drag = [e.clientX, e.clientY]
-          setTouched(true)
         }}
         onPointerUp={drop}
         onPointerCancel={drop}
@@ -102,9 +102,6 @@ export function Cube() {
       </div>
       <p className="tip">
         <span className={touched ? "off" : ""}>Drag to turn</span>
-        <button onClick={() => setPlaying(!playing)}>
-          {playing ? "Pause" : "Play"}
-        </button>
       </p>
     </div>
   )
