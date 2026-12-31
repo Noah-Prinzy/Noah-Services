@@ -2,10 +2,8 @@
 // Source: Noah, 2026-11-19 (Instagram verified the same day).
 
 export const OWNER = {
-  name: "Noah Katumba",
-  brand: "Noah ⌬ Devs",
-  role: "Web & app developer",
-  location: "Kampala, Uganda",
+  name: "Noah Devs",
+  role: "Web and app developer",
 } as const
 
 /** Digits only, international format, for wa.me and tel: links. */
@@ -60,14 +58,17 @@ export const CHANNELS: ContactChannel[] = [
   },
 ]
 
-/** Studio Noah co-founded with Shaun; linked from About. */
+/** Studio Noah co-founded with Shaun; linked from About and the footer. */
 export const STUDIO = {
   name: "S&N Devs",
-  role: "Co-founder",
   url: "https://sn-devs.vercel.app",
 } as const
 
-/** Builds a pre-filled WhatsApp link from the inquiry form. */
+/** Builds a pre-filled WhatsApp link with the message already written. */
 export function whatsappLink(message: string): string {
   return `${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`
 }
+
+export const PROJECT_CHAT = whatsappLink(
+  "Hello Noah, I would like to discuss a project."
+)

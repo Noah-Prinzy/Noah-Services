@@ -12,6 +12,10 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // The packages page used to be /services.
+  async redirects() {
+    return [{ source: "/services", destination: "/packages", permanent: true }]
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]
   },

@@ -1,30 +1,54 @@
 import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
 
-import { Floaters } from "@/components/home/floaters"
-import { PageHero } from "@/components/site/page-backdrop"
-import { WorkGrid } from "@/components/work/work-grid"
-import desk from "@/public/photos/dark-desk.webp"
+import { Closing } from "@/components/site/closing"
+import { PROJECTS } from "@/data/projects"
+import { pageMeta } from "@/lib/site"
+import urcart from "@/public/work/urcart-wordmark.png"
 
-export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "Six products Noah Katumba built, led or helped plan: AI, platforms, commerce and websites.",
-}
+export const metadata: Metadata = pageMeta(
+  "/work",
+  "Work",
+  "Six projects by Noah Devs: websites, web apps, online shops and AI products."
+)
 
 export default function WorkPage() {
   return (
-    <div className="overflow-x-clip">
-      <PageHero src={desk} position="right center">
-        <h1 className="t-xl max-w-[12ch]">Things I&apos;ve built</h1>
-        <p className="t-md mt-6 max-w-[48ch] text-foreground/80">
-          Four I built alone, one I led and one I helped plan. Open any of them
-          for the story, the stack and the links.
-        </p>
-      </PageHero>
-      <div className="frame relative isolate pt-12 md:pt-16">
-        <Floaters set="work" />
-        <WorkGrid headingLevel="h2" />
+    <>
+      <div className="wall">
+        <h1>Work</h1>
+        <ul>
+          {PROJECTS.map((p, i) => {
+            // The narrow tiles show the phone screen, so nothing is cut off.
+            const tall = [1, 2].includes(i % 4) && p.phone
+            return (
+              <li key={p.slug} style={{ background: p.color, color: p.ink }}>
+                <Link href={`/work/${p.slug}`}>
+                  <div className="pic">
+                    <Image
+                      src={tall || p.screen || urcart}
+                      className={tall ? "tall" : p.screen ? undefined : "mark"}
+                      alt=""
+                      sizes="(max-width: 860px) 95vw, 60vw"
+                    />
+                  </div>
+                  <h2>{p.title}</h2>
+                  <p>{p.tagline}</p>
+                </Link>
+                {p.live ? (
+                  <a href={p.live} aria-label={`Visit the ${p.title} site`}>
+                    Visit site
+                  </a>
+                ) : (
+                  <b>Preview</b>
+                )}
+              </li>
+            )
+          })}
+        </ul>
       </div>
-    </div>
+      <Closing />
+    </>
   )
 }

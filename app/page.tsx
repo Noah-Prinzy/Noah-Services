@@ -1,44 +1,118 @@
+import Image from "next/image"
 import Link from "next/link"
-import { RiArrowRightLine } from "@remixicon/react"
 
-import { Approach } from "@/components/home/approach"
-import { CtaBand } from "@/components/home/cta-band"
-import { Floaters } from "@/components/home/floaters"
-import { Hero } from "@/components/home/hero"
-import { StackStrip } from "@/components/home/stack-strip"
-import { WorkIndex } from "@/components/work/work-index"
+import { Cube } from "@/components/home/cube"
+import { Steps } from "@/components/home/steps"
+import { Closing } from "@/components/site/closing"
+import { OWNER } from "@/data/contact"
+import { FEATURED, getProject } from "@/data/projects"
 
-// A short home page that points onward rather than repeating the other pages: the
-// hero, the tools, three selected projects, how working together goes, and a closing
-// call. The full work, prices and contact details live on /work, /services, /contact.
-export default function Page() {
+const KINDS = [
+  { name: "Websites", slugs: ["nine-coals"] },
+  { name: "Web apps", slugs: ["zuula", "phronesis"] },
+  { name: "AI products", slugs: ["shamba-ai", "pearl-ai"] },
+]
+
+export default function HomePage() {
   return (
-    <div className="overflow-x-clip">
-      <Hero />
-      <StackStrip />
-      <section
-        aria-labelledby="work-title"
-        className="frame relative isolate pt-[var(--section)]"
-      >
-        <Floaters set="work" />
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="work-title" className="t-lg max-w-[16ch]" data-reveal>
-            Selected work
-          </h2>
-          <Link href="/work" className="cta-ghost" data-reveal>
-            All six projects
-            <RiArrowRightLine className="size-[1.15em]" aria-hidden />
-          </Link>
+    <>
+      <div className="hero">
+        <div className="in">
+          <div>
+            <h1>
+              Websites,
+              <br />
+              shops
+              <br />
+              and apps
+              <br />
+              by Noah
+            </h1>
+            <p>
+              I am {OWNER.name}, a web and app developer. I handle design, code
+              and launch.
+            </p>
+            <Link className="btn" href="/packages">
+              See packages and prices
+            </Link>
+          </div>
+          <Cube />
         </div>
-        <div className="mt-12">
-          <WorkIndex limit={3} />
+      </div>
+
+      <section className="work">
+        <h2>Selected work</h2>
+        <div className="pile">
+          {FEATURED.map((p, i) => (
+            <article
+              key={p.slug}
+              className="project"
+              style={
+                {
+                  "--i": i,
+                  "--c": p.color,
+                  "--t": p.ink,
+                } as React.CSSProperties
+              }
+            >
+              <header>
+                <h3>
+                  <Link href={`/work/${p.slug}`}>{p.title}</Link>
+                </h3>
+                <span>{p.role}</span>
+                {p.live ? (
+                  <a href={p.live} aria-label={`Visit the ${p.title} site`}>
+                    Visit site
+                  </a>
+                ) : (
+                  <b>Preview</b>
+                )}
+              </header>
+              <div className="bd">
+                <p>{p.tagline}</p>
+                <Image
+                  className="w"
+                  src={p.screen!}
+                  alt={`${p.title} on a computer`}
+                  sizes="(max-width: 860px) 95vw, 55vw"
+                />
+                {p.phone && (
+                  <Image
+                    className="m"
+                    src={p.phone}
+                    alt={`${p.title} on a phone`}
+                    sizes="(max-width: 860px) 40vw, 18vw"
+                  />
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-      <div className="relative isolate">
-        <Floaters set="services" />
-        <Approach />
-      </div>
-      <CtaBand />
-    </div>
+
+      <section className="skills">
+        <h2>One developer, from sketch to launch</h2>
+        <ul>
+          {KINDS.map((k) => (
+            <li key={k.name}>
+              <h3>{k.name}</h3>
+              <div className="sm">
+                {k.slugs.map((s) => (
+                  <Image
+                    key={s}
+                    src={getProject(s)!.screen!}
+                    alt=""
+                    sizes="(max-width: 860px) 95vw, 20vw"
+                  />
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Steps />
+      <Closing />
+    </>
   )
 }

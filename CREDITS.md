@@ -1,42 +1,39 @@
 # Credits
 
-Every outside asset used on the site, with its licence. Checked 2026-11-19.
+Every outside asset used on the site, with its licence. Checked 2026-12-31.
 
-## Photographs
+## Photographs in the sample sites
 
-| File | Work | Author | Licence | Source | Changes |
-|---|---|---|---|---|---|
-| `public/photos/black-hole.webp` | "A black hole with glowing accretion disk in space" | Norbert Kowalczyk | [Unsplash License](https://unsplash.com/license) | [Unsplash](https://unsplash.com/photos/RCaWMbUmyJ8) | Resized to 2400px, converted to WebP |
-| `public/photos/starfield.webp` | "Stars in the sky during night time" | Olena Bohovyk | [Unsplash License](https://unsplash.com/license) | [Unsplash](https://unsplash.com/photos/Cq5NaI0yKBE) | Resized to 2400px, converted to WebP |
-| `public/photos/circuit-board.webp` | "Close up of dark blue circuit board" | Vishnu Mohanan | [Unsplash License](https://unsplash.com/license) | [Unsplash](https://unsplash.com/photos/pfR18JNEMv8) | Resized to 2400px, converted to WebP |
-| `public/photos/react-code.webp` | "Code editor displaying react source code" | Juanjo Jaramillo | [Unsplash License](https://unsplash.com/license) | [Unsplash](https://unsplash.com/photos/mZnx9429i94) | Resized to 2400px, converted to WebP |
-| `public/photos/dark-cubes.webp` | Dark 3D blocks on black | Voxels Republic | [Unsplash License](https://unsplash.com/license) | [Unsplash](https://unsplash.com/photos/eUBp69MTaNU) | Resized to 2400px, converted to WebP |
-| `public/photos/dark-desk.webp` | "A desk with a computer monitor and keyboard on it" | Nikita Kachanovsky | [Unsplash License](https://unsplash.com/license) | [Unsplash](https://unsplash.com/photos/OVbeSXRk_9E) | Converted to WebP |
+All under the [Pexels License](https://www.pexels.com/license/): free to use, no credit needed.
 
-The Unsplash License needs no credit, but every photographer is credited in the footer, and beside the photo where it is shown framed.
-
-## Video
-
-| File | Author | Licence | Source | Changes |
-|---|---|---|---|---|
-| `public/video/hero-grid.mp4`, `.webm`, `hero-grid-poster.webp` | Nicola Narracci | [Pexels License](https://www.pexels.com/license/) | Pexels | Re-encoded to MP4 and WebM, poster frame extracted |
-
-The Pexels License needs no credit; the author is credited in the footer.
+| File | Source | Changes |
+|---|---|---|
+| `public/samples/cup.webp` | [Pexels 41490734](https://www.pexels.com/photo/41490734/) | Resized, converted to WebP |
+| `public/samples/pour.webp` | [Pexels 8936829](https://www.pexels.com/photo/8936829/) | Resized, converted to WebP |
+| `public/samples/lodge.webp` | [Pexels 6129989](https://www.pexels.com/photo/6129989/) | Resized, converted to WebP |
+| `public/samples/pool.webp` | [Pexels 39606819](https://www.pexels.com/photo/39606819/) | Resized, converted to WebP |
+| `public/samples/bag.webp` | [Pexels 23223840](https://www.pexels.com/photo/23223840/) | Resized, converted to WebP |
+| `public/samples/bag2.webp` | [Pexels 12442673](https://www.pexels.com/photo/12442673/) | Resized, converted to WebP |
+| `public/samples/bag3.webp` | [Pexels 22434775](https://www.pexels.com/photo/22434775/) | Resized, converted to WebP |
+| `public/samples/ride.webp` | [Pexels 12203654](https://www.pexels.com/photo/12203654/) | Resized, converted to WebP; lettering and number plates retouched out |
+| `public/samples/ride2.webp` | [Pexels 13343405](https://www.pexels.com/photo/13343405/) | Resized, converted to WebP; lettering and number plates retouched out |
+| `public/samples/barber.webp` | [Pexels 7697319](https://www.pexels.com/photo/7697319/) | Resized, converted to WebP |
+| `public/samples/barber2.webp` | [Pexels 19028067](https://www.pexels.com/photo/19028067/) | Resized, converted to WebP |
+| `public/samples/dress.webp` | [Pexels 7657229](https://www.pexels.com/photo/7657229/) | Resized, converted to WebP |
+| `public/samples/dress2.webp` | [Pexels 2395921](https://www.pexels.com/photo/2395921/) | Resized, converted to WebP |
 
 ## Project screens
 
-`public/work/*.webp` are screenshots of Noah's own live projects (Zuula, the Phronesis presentation, Pearl AI, Shamba AI, Nine Coals), captured 2026-11-19. Pearl AI and Shamba AI are Victoria University Kampala projects that Noah worked on; they are shown as portfolio work. `public/work/urcart-wordmark.png` is UrCart's own brand asset from Noah's repository.
+`public/work/*.webp` are screenshots of projects Noah worked on, taken in November and December 2026. Pearl AI and Shamba AI belong to Victoria University and are shown as portfolio work. `public/work/urcart-wordmark.png` is UrCart's own brand asset.
 
-## Fonts and icons
+## Certificates
 
-- Oxanium and IBM Plex Sans: SIL Open Font License 1.1, served by `next/font/google`.
-- Remix Icon: Apache License 2.0 (`@remixicon/react`).
+`public/certificates/*.webp` are Noah's own CompuScholar certificates, cropped above the date and the teacher's signature.
 
-## Drawings
+## Fonts
 
-The service drawings (`components/illustrations/service-art.tsx`) are original to this site.
-
+Gasoek One, Instrument Sans and Rozha One: SIL Open Font License 1.1, served by `next/font/google`.
 
 ## Code
 
-- BlurText, SpotlightCard and LogoLoop from [React Bits](https://reactbits.dev) by David Haz, MIT + Commons Clause: free to use in this site; never resold or redistributed on their own.
+The phone outline in `components/packages/frames.tsx` follows the geometry of the iPhone component in [Magic UI](https://magicui.design), MIT.

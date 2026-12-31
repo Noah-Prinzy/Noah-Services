@@ -1,68 +1,79 @@
 import type { Metadata, Viewport } from "next"
-import { IBM_Plex_Sans, Oxanium } from "next/font/google"
+import { Gasoek_One, Instrument_Sans, Rozha_One } from "next/font/google"
 
 import "./globals.css"
-import { Reveal } from "@/components/motion/reveal"
 import { Footer } from "@/components/site/footer"
-import { Header } from "@/components/site/header"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils"
+import { Header, type Tone } from "@/components/site/header"
+import { JsonLd } from "@/components/site/json-ld"
+import { PROJECTS } from "@/data/projects"
+import { SITE_URL } from "@/lib/site"
 
-const oxaniumHeading = Oxanium({
+const head = Gasoek_One({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-heading",
+  variable: "--font-head",
+})
+const text = Instrument_Sans({ subsets: ["latin"], variable: "--font-text" })
+// Used only inside the sample sites on the Packages page.
+const sample = Rozha_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-sample",
+  preload: false,
 })
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-})
+const title = "Noah Devs | Websites, shops and apps"
+const description =
+  "Noah Devs is a web and app developer who handles design, code and launch. Six clear packages, priced in shillings, dollars and pounds."
 
-// Basic metadata; full SEO, OG images and JSON-LD come in phase 5.
 export const metadata: Metadata = {
-  title: {
-    default: "Noah Devs: websites and apps made in Kampala",
-    template: "%s · Noah Devs",
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: "%s | Noah Devs" },
+  description,
+  applicationName: "Noah Devs",
+  authors: [{ name: "Noah Devs" }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Noah Devs",
+    url: "/",
+    title,
+    description,
   },
-  description:
-    "Noah Katumba designs and builds fast websites, online stores and AI products for businesses in Uganda and beyond. Prices in UGX, fixed quotes up front.",
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
+export const viewport: Viewport = { themeColor: "#00a372" }
+
+const TONES: Record<string, Tone> = {
+  "/about": { ink: "#ffffff", button: "#00a372", buttonInk: "#0b0b0b" },
+  ...Object.fromEntries(
+    PROJECTS.map((p) => [
+      `/work/${p.slug}`,
+      { ink: p.ink, button: p.ink, buttonInk: p.color },
+    ])
+  ),
 }
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn(
-        "antialiased",
-        "font-sans",
-        ibmPlexSans.variable,
-        oxaniumHeading.variable
-      )}
+      className={`${head.variable} ${text.variable} ${sample.variable}`}
     >
       <body>
-        <ThemeProvider>
-          <a href="#main" className="skip-link">
-            Skip to content
-          </a>
-          <Header />
-          <main id="main" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
-          <Reveal />
-        </ThemeProvider>
+        <JsonLd />
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <Header tones={TONES} />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   )

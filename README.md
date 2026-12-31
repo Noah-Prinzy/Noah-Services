@@ -1,13 +1,14 @@
 # Noah Services
 
-Personal services and portfolio site for **Noah Katumba** (Noah ⌬ Devs).
+Personal services and portfolio site for **Noah Devs**.
 
-> **Rebuild in progress** on the `next-upgrade` branch. The full plan, with its decisions, prices, projects and phases, is in [docs/UPGRADE-PLAN.md](docs/UPGRADE-PLAN.md). The old React + Vite site is still on `main`.
+The look is described in [DESIGN.md](DESIGN.md) and outside assets in [CREDITS.md](CREDITS.md).
 
 ## Stack
 
 - Next.js 16 (App Router), React 19, TypeScript
-- Tailwind CSS 4 + shadcn/ui, preset [`b5nh4SpZSC`](https://ui.shadcn.com/create?preset=b5nh4SpZSC): base-mira style, emerald accent, IBM Plex Sans + Oxanium, Remix Icon, square corners
+- One stylesheet, `app/globals.css`, on Tailwind CSS 4
+- Words and prices in `data/`: `packages.ts`, `projects.ts`, `about.ts`, `contact.ts`
 - Hosted on Vercel
 
 ## Local development
