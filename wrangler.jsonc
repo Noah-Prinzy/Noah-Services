@@ -2,6 +2,7 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "noah-services",
   "compatibility_date": "2026-12-31",
+  "routes": [{ "pattern": "noahdevs.dev", "custom_domain": true }],
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",

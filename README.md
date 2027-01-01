@@ -29,6 +29,15 @@ npm run typecheck
 npm run build
 ```
 
+## Going online
+
+```bash
+npm run deploy
+```
+
+This builds the site and puts it on https://noahdevs.dev. To go back to the version before:
+`npx wrangler@4 rollback`.
+
 ## Contact details used on the site
 
 WhatsApp and phone: +256 784 695549 · Email: noahdevsug@gmail.com · Instagram: [@noahdevsug](https://instagram.com/noahdevsug)
