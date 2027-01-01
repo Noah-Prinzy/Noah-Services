@@ -1,4 +1,4 @@
-// The six featured projects, in display order. Facts come from Noah and each
+// The five featured projects, in display order. Facts come from Noah and each
 // project's README. A project without `live` is shown with its screenshot, as a preview.
 
 import type { StaticImageData } from "next/image"
@@ -32,7 +32,7 @@ export type Project = {
   /** The project's own colours: ground and text. */
   color: string
   ink: string
-  screen?: StaticImageData
+  screen: StaticImageData
   phone?: StaticImageData
 }
 
@@ -149,29 +149,7 @@ export const PROJECTS: Project[] = [
     screen: phronesis,
     phone: phronesisPhone,
   },
-  {
-    slug: "urcart",
-    title: "UrCart 2.0",
-    tagline: "Two shops that share one basket and one checkout",
-    summary:
-      "UrCart sells electronics and Carry Crush sells bags. The two shops share one system and one basket, so a single order can hold products from both.",
-    role: "Sole developer",
-    roleDetail:
-      "I designed both brands and built the shops and the system behind them.",
-    year: 2026,
-    stack: ["Angular", "NestJS", "Prisma", "PostgreSQL", "Docker"],
-    highlights: [
-      "Two branded shops on one catalogue",
-      "One account, basket and order history",
-      "The logo switches between the shops",
-    ],
-    color: "#0d100f",
-    ink: "#f5b942",
-  },
 ]
-
-/** The home page shows the projects that have screens. */
-export const FEATURED = PROJECTS.filter((p) => p.screen)
 
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug)

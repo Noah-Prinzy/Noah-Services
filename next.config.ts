@@ -12,9 +12,14 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
-  // The packages page used to be /services.
+  // Old addresses of what is now one page.
   async redirects() {
-    return [{ source: "/services", destination: "/packages", permanent: true }]
+    return [
+      { source: "/services", destination: "/#prices", permanent: false },
+      { source: "/packages", destination: "/#prices", permanent: false },
+      { source: "/work/urcart", destination: "/#work", permanent: false },
+      { source: "/work", destination: "/#work", permanent: false },
+    ]
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]

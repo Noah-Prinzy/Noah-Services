@@ -1,6 +1,13 @@
 // Contact details and identity used across the site.
 // Source: Noah, 2026-11-19 (Instagram verified the same day).
 
+import {
+  getPackage,
+  price,
+  type Currency,
+  type PackageId,
+} from "@/data/packages"
+
 export const OWNER = {
   name: "Noah Devs",
   role: "Web and app developer",
@@ -24,8 +31,6 @@ export type ContactChannel = {
   label: string
   value: string
   href: string
-  /** Value placed on the clipboard by the copy button; omitted where copying makes no sense. */
-  copy?: string
 }
 
 export const CHANNELS: ContactChannel[] = [
@@ -34,21 +39,18 @@ export const CHANNELS: ContactChannel[] = [
     label: "WhatsApp",
     value: CONTACT.phoneDisplay,
     href: CONTACT.whatsapp,
-    copy: CONTACT.phoneDisplay,
   },
   {
     id: "call",
     label: "Call",
     value: CONTACT.phoneDisplay,
     href: CONTACT.tel,
-    copy: CONTACT.phoneDisplay,
   },
   {
     id: "email",
     label: "Email",
     value: CONTACT.email,
     href: CONTACT.mailto,
-    copy: CONTACT.email,
   },
   {
     id: "instagram",
@@ -58,7 +60,7 @@ export const CHANNELS: ContactChannel[] = [
   },
 ]
 
-/** Studio Noah co-founded with Shaun; linked from About and the footer. */
+/** Studio Noah co-founded with Shaun; linked from the About page. */
 export const STUDIO = {
   name: "S&N Devs",
   url: "https://sn-devs.vercel.app",
@@ -69,6 +71,25 @@ export function whatsappLink(message: string): string {
   return `${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`
 }
 
-export const PROJECT_CHAT = whatsappLink(
-  "Hello Noah, I would like to discuss a project."
-)
+/** The first message a visitor sends, with what the site already knows. */
+export function enquiry(o: {
+  plan: PackageId
+  currency: Currency
+  business: string
+  person?: string
+  when?: string
+  purpose?: string
+}) {
+  const p = getPackage(o.plan)
+  const business = o.business.trim()
+  const person = o.person?.trim()
+  const who = person
+    ? `, I am ${person}${business && ` from ${business}`}`
+    : business && `, I am from ${business}`
+  const lines = [
+    `Hello Noah${who}. I am interested in: ${p.name} (${p.from ? "from " : ""}${price(p, o.currency)}).`,
+    o.when && `When: ${o.when.toLowerCase()}.`,
+    o.purpose?.trim() && `It is for: ${o.purpose.trim()}`,
+  ]
+  return lines.filter(Boolean).join("\n")
+}

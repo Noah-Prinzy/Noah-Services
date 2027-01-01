@@ -8,6 +8,7 @@ The look is described in [DESIGN.md](DESIGN.md) and outside assets in [CREDITS.m
 
 - Next.js 16 (App Router), React 19, TypeScript
 - One stylesheet, `app/globals.css`, on Tailwind CSS 4
+- The 3D cube is `components/home/world.js`, drawn with three.js
 - Words and prices in `data/`: `packages.ts`, `projects.ts`, `about.ts`, `contact.ts`
 - Hosted on Vercel
 

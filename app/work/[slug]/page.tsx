@@ -3,9 +3,10 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { Closing } from "@/components/site/closing"
+import { Title } from "@/components/site/title"
 import { PROJECTS, getProject } from "@/data/projects"
 import { pageMeta } from "@/lib/site"
-import urcart from "@/public/work/urcart-wordmark.png"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -21,22 +22,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     p.title,
     `${p.tagline}. ${p.roleDetail}`
   )
-  return p.screen
-    ? {
-        ...meta,
-        openGraph: {
-          ...meta.openGraph,
-          images: [
-            {
-              url: p.screen.src,
-              width: p.screen.width,
-              height: p.screen.height,
-              alt: p.title,
-            },
-          ],
-        },
-      }
-    : meta
+  const { src, width, height } = p.screen
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      images: [{ url: src, width, height, alt: p.title }],
+    },
+  }
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -45,65 +38,57 @@ export default async function ProjectPage({ params }: Props) {
   const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length]
 
   return (
-    <article>
-      <div className="case" style={{ background: p.color, color: p.ink }}>
-        <h1>{p.title}</h1>
-        <div className="case-line">
-          <p>{p.tagline}</p>
-          {p.live ? (
-            <a
-              className="btn"
-              style={{ background: p.ink, color: p.color }}
-              href={p.live}
-            >
-              Visit site
-            </a>
-          ) : (
-            <b>Preview</b>
-          )}
-        </div>
-        <div className="case-pics">
-          {p.screen ? (
-            <Image
-              src={p.screen}
-              alt={`${p.title} on a computer`}
-              sizes="(max-width: 860px) 95vw, 75vw"
-              preload
-            />
-          ) : (
-            <Image
-              className="mark"
-              src={urcart}
-              alt={`${p.title} logo`}
-              sizes="60vw"
-              preload
-            />
-          )}
-          {p.phone && (
-            <Image
-              src={p.phone}
-              alt={`${p.title} on a phone`}
-              sizes="(max-width: 860px) 45vw, 22vw"
-            />
-          )}
+    <article className="page">
+      <div className="pt">
+        <Link className="lnk" href="/#work">
+          Back
+        </Link>
+        <div className="pj">
+          <Title as="h1" text={p.title} />
+          <div>
+            <p className="lead">{p.tagline}</p>
+            {p.live && (
+              <a className="lnk" href={p.live}>
+                Visit site
+              </a>
+            )}
+          </div>
         </div>
       </div>
+      <div
+        className={p.phone ? "shot" : "shot one-pic"}
+        style={{ background: p.color }}
+      >
+        <Image
+          src={p.screen}
+          alt={`${p.title} on a computer`}
+          sizes="(max-width: 860px) 95vw, 75vw"
+          preload
+        />
+        {p.phone && (
+          <Image
+            src={p.phone}
+            alt={`${p.title} on a phone`}
+            sizes="(max-width: 860px) 30vw, 22vw"
+          />
+        )}
+      </div>
 
-      <section className="story">
+      <section className="sec">
         <p className="lead">{p.summary}</p>
-        <div className="story-facts">
+        <div className="fx">
           <div>
             <h2>My part</h2>
             <p>{p.roleDetail}</p>
             {p.context && <p>Made with {p.context}.</p>}
             {p.extraLink && (
-              <p>
-                <a href={p.extraLink.url}>{p.extraLink.label}</a>
-              </p>
+              <a className="lnk" href={p.extraLink.url}>
+                {p.extraLink.label}
+              </a>
             )}
           </div>
           <div>
-            <h2>Highlights</h2>
+            <h2>What it does</h2>
             <ul>
               {p.highlights.map((h) => (
                 <li key={h}>{h}</li>
@@ -112,23 +97,16 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           <div>
             <h2>Built with</h2>
-            <ul>
-              {p.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+            <p>{p.stack.join(", ")}</p>
           </div>
         </div>
       </section>
 
-      <Link
-        className="next"
-        href={`/work/${next.slug}`}
-        style={{ background: next.color, color: next.ink }}
-      >
+      <Link className="nx" href={`/work/${next.slug}`}>
         <span>Next project</span>
-        <b className="display">{next.title}</b>
+        <b>{next.title}</b>
       </Link>
+      <Closing />
     </article>
   )
 }

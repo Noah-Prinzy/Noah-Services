@@ -1,47 +1,44 @@
 # DESIGN.md: Noah Devs
 
-The look of the site, agreed with Noah on 2026-12-31. All values live in `app/globals.css`.
+The look of the site, agreed with Noah on 2027-01-01. Values live in `app/globals.css`, fonts in `lib/fonts.ts`.
 
 ## Idea
 
-The logo is a hexagon with a cube in it. On the home page that hexagon is a real cube whose sides are Noah's projects. The packages are folders in one drawer. The four steps of the work build the logo.
+The logo is a hexagon with a cube in it. The site is one page with one cube. While the visitor scrolls, the cube comes apart into blocks and builds the next part: prices, projects, the logo, "HELLO". A visitor types their business name and sees it on a website, a shop and an app, one on each side of the cube.
+
+## Page
+
+- One page, plain scrolling: `#home`, `#prices`, `#work`, `#about`, `#start`. There is no menu.
+- The logo is the black floor under the cube, and large again at the end, where it leads back to the top.
+- Reading pages (`/about`, `/contact`, `/work/<project>`) start with a "Back" link.
 
 ## Colour
 
-Taken from the logo: emerald and black.
-
-| Token | Value | Use |
-|---|---|---|
-| `--em` | `#00a372` | Ground of Home, Packages and Contact; the main button on dark |
-| `--k` | `#0b0b0b` | Text, the main button on light, dark sections |
-| white | `#ffffff` | Reading sections |
-| `--mint` | `#d3f4e6` | Quiet ground |
-| `--deep` | `#04392b` | Quiet dark ground |
-| folders | `#8fe0c0`, `#2b312f` | The two extra folder tones |
-
-- Text on emerald is black. White on emerald fails the contrast rule.
-- Each project keeps its own two colours (`data/projects.ts`).
-- One theme. No blue.
+White first, black for text and structure, emerald `#00a372` as the accent only. Text on emerald is black, because white on it fails the contrast rule. No blue. The colours inside the samples and the project screens are their own.
 
 ## Type
 
-- Headings, prices and package names: Gasoek One, set large, line height 0.86 to 0.95.
-- Everything else: Instrument Sans, 18px on 1.45.
-- Rozha One appears only inside the sample sites.
+- Headings, project names and package names: Grenze Gotisch 600.
+- Everything else: Instrument Sans.
+- Shrikhand, Rozha One, Big Shoulders Stencil and Caprasimo appear only inside the sample sites on the cube.
 
 ## Shape
 
-Buttons and fields 14px, pictures 14 to 20px, cards and folders 28px. Lines are 2px black.
+Square corners. Thin lines instead of boxes.
 
 ## Movement
 
-- The cube turns slowly, and stops for good once a visitor touches or drags it. It rests off the screen and with reduced motion.
-- Project folders stack while scrolling; every name and its link stay visible.
-- A folder's sample slides up when its tab is chosen.
+- The blocks move only when the page moves to another part, or when a visitor turns the cube, types, or picks a project.
+- Titles land letter by letter like the blocks (`components/site/title.tsx`). Short lines change into the next (`morph.tsx`). Digits roll (`price.tsx`).
+- With reduced motion everything appears in place. A button on the first screen turns movement on.
+- Without 3D the page still works: the flat logo, the project picture and all the text.
+
+## Prices
+
+- Each package is built from cubes: more work, more cubes (`components/home/builds.ts`).
+- Prices change from shillings to dollars to pounds every 10 seconds while they are on screen. Tapping a price moves to the next one and stops the change.
 
 ## Words
 
 - Professional and plain. No place names in the site's own text, no jargon in headings, no em dashes, middle dots or emoji.
-- A project without a working address is shown with its screenshot and the word "Preview".
-- Prices appear in shillings, dollars and pounds (`data/packages.ts`).
 - School certificates are described, never pictured: they show a date of birth and a student number.
