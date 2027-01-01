@@ -1,12 +1,11 @@
 /**
  * The site's public address, for canonical links, the sitemap, robots.txt, share
- * images and structured data. Set NEXT_PUBLIC_SITE_URL once an own domain is live;
- * until then Vercel's production address is used.
+ * images and structured data. NEXT_PUBLIC_SITE_URL replaces it when set.
  */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  (process.env.NODE_ENV === "production"
+    ? "https://noahdevs.dev"
     : "http://localhost:3000")
 ).replace(/\/$/, "")
 

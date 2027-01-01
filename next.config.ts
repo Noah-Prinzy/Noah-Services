@@ -1,29 +1,12 @@
 import type { NextConfig } from "next"
 
-// Security headers carried over from the old netlify.toml.
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  {
-    key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
-  },
-]
-
+// The site is plain files in `out/`, served by Cloudflare (wrangler.jsonc).
+// Redirects are in public/_redirects and security headers in public/_headers:
+// a static export cannot use the ones from this file.
 const nextConfig: NextConfig = {
-  // Old addresses of what is now one page.
-  async redirects() {
-    return [
-      { source: "/services", destination: "/#prices", permanent: false },
-      { source: "/packages", destination: "/#prices", permanent: false },
-      { source: "/work/urcart", destination: "/#work", permanent: false },
-      { source: "/work", destination: "/#work", permanent: false },
-    ]
-  },
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }]
-  },
+  output: "export",
+  // No image server; the pictures in public/ are already small WebP files.
+  images: { unoptimized: true },
 }
 
 export default nextConfig
